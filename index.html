@@ -1,0 +1,478 @@
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Authority: Funnel, Not Summit — A Three-Campaign Read</title>
+<style>
+  :root{
+    --ground:#F4F6F8; --surface:#FFFFFF; --surface-2:#EAEEF3; --surface-3:#DFE5EC;
+    --ink:#111820; --ink-2:#39434F; --muted:#6B7684; --line:#D8DFE7; --line-2:#C3CDD8;
+    --accent:#17506F; --accent-soft:#E2EDF3;
+    --good:#26654C; --good-soft:#E1EFE8;
+    --warn:#96591A; --warn-soft:#F6EDE0;
+    --crit:#8E2F24; --crit-soft:#F7E7E4;
+    --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#0D1218; --surface:#151C25; --surface-2:#1D2731; --surface-3:#26323E;
+      --ink:#E7EDF3; --ink-2:#B4C0CC; --muted:#8492A0; --line:#293544; --line-2:#374554;
+      --accent:#6FB2D4; --accent-soft:#12303F;
+      --good:#63B792; --good-soft:#122E22;
+      --warn:#D69A52; --warn-soft:#31250F;
+      --crit:#D8796A; --crit-soft:#331A16;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0D1218; --surface:#151C25; --surface-2:#1D2731; --surface-3:#26323E;
+    --ink:#E7EDF3; --ink-2:#B4C0CC; --muted:#8492A0; --line:#293544; --line-2:#374554;
+    --accent:#6FB2D4; --accent-soft:#12303F;
+    --good:#63B792; --good-soft:#122E22;
+    --warn:#D69A52; --warn-soft:#31250F;
+    --crit:#D8796A; --crit-soft:#331A16;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink);
+    font-family:var(--sans); font-size:16.5px; line-height:1.62; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px 96px}
+  .col{max-width:68ch}
+
+  h1,h2,h3{font-family:var(--display); font-weight:600; text-wrap:balance; margin:0}
+  h1{font-size:clamp(2rem,4.4vw,3.05rem); line-height:1.1; letter-spacing:-.015em}
+  h2{font-size:clamp(1.4rem,2.5vw,1.85rem); line-height:1.18; letter-spacing:-.01em}
+  h3{font-size:1.09rem; line-height:1.3; font-family:var(--sans); font-weight:650}
+  p{margin:0}
+  strong{font-weight:650; color:var(--ink)}
+  .eyebrow{font-family:var(--mono); font-size:.685rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); font-weight:500}
+  .num{font-variant-numeric:tabular-nums}
+
+  header{border-bottom:1px solid var(--line); background:var(--surface); margin-bottom:52px}
+  .head-in{max-width:1080px; margin:0 auto; padding:44px 24px 40px; display:flex; flex-direction:column; gap:22px}
+  .kicker{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:baseline}
+  .lede{font-size:1.16rem; line-height:1.55; color:var(--ink-2); max-width:64ch}
+  .lede b{color:var(--ink)}
+
+  .notice{background:var(--warn-soft); border:1px solid var(--line); border-radius:3px;
+    padding:12px 18px; font-size:.85rem; color:var(--ink-2); display:flex; gap:10px; align-items:baseline}
+  .notice span{font-family:var(--mono); font-size:.66rem; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--warn); white-space:nowrap}
+
+  .answer{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--crit);
+    border-radius:0 3px 3px 0; padding:26px 28px; display:flex; flex-direction:column; gap:14px}
+  .answer .atag{font-family:var(--mono); font-size:.66rem; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--muted)}
+  .answer .acall{font-family:var(--display); font-size:clamp(1.5rem,3vw,2.05rem);
+    line-height:1.14; color:var(--crit); letter-spacing:-.01em}
+  .answer p{font-size:1rem; color:var(--ink-2); max-width:70ch}
+
+  section{margin-top:58px; display:flex; flex-direction:column; gap:20px}
+  .sechead{display:flex; flex-direction:column; gap:9px}
+  .rule{height:1px; background:var(--line-2); margin-top:4px}
+
+  .chain{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line);
+    border:1px solid var(--line); border-radius:3px; overflow:hidden}
+  .link{background:var(--surface); padding:18px; display:flex; flex-direction:column; gap:7px}
+  .link .step{font-family:var(--mono); font-size:.64rem; letter-spacing:.12em;
+    color:var(--muted); text-transform:uppercase}
+  .link .metric{font-size:.82rem; color:var(--muted); font-family:var(--mono)}
+  .delta{font-family:var(--display); font-size:1.8rem; line-height:1;
+    letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+  .delta.flat{color:var(--good)} .delta.down{color:var(--crit)}
+  .link .why{font-size:.855rem; color:var(--ink-2); line-height:1.48; margin-top:2px}
+
+  .tscroll{overflow-x:auto; border:1px solid var(--line); border-radius:3px; background:var(--surface)}
+  table{border-collapse:collapse; width:100%; min-width:660px; font-size:.9rem}
+  th,td{padding:11px 16px; text-align:right; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left; font-variant-numeric:normal}
+  thead th{font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); font-weight:500; background:var(--surface-2);
+    border-bottom:1px solid var(--line-2); vertical-align:bottom; line-height:1.35}
+  tbody tr:last-child td{border-bottom:none}
+  td.lab{color:var(--ink-2)}
+  tr.hilite td{background:var(--accent-soft)}
+  tr.total td{font-weight:650; border-top:1px solid var(--line-2)}
+  tr.band td{background:var(--surface-2); font-family:var(--mono); font-size:.66rem;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding:8px 16px}
+  .cell-note{display:block; font-size:.72rem; color:var(--muted); font-variant-numeric:normal}
+  .col-auth{box-shadow:inset 1px 0 0 var(--line-2), inset -1px 0 0 var(--line-2)}
+  .dash{color:var(--muted)}
+
+  /* gradient device */
+  .grad{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line);
+    border:1px solid var(--line); border-radius:3px; overflow:hidden}
+  .gcol{background:var(--surface); padding:20px; display:flex; flex-direction:column; gap:14px}
+  .gcol .gname{font-size:.95rem; font-weight:650}
+  .gcol .gname span{display:block; font-size:.78rem; color:var(--muted); font-weight:400; margin-top:2px}
+  .gmet{display:flex; flex-direction:column; gap:5px}
+  .gmet .gk{font-family:var(--mono); font-size:.63rem; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--muted)}
+  .gmet .gv{font-family:var(--display); font-size:1.5rem; line-height:1; font-variant-numeric:tabular-nums}
+  .gtrack{height:6px; background:var(--surface-2); border-radius:3px; overflow:hidden}
+  .gtrack i{display:block; height:100%; border-radius:3px}
+  .gcol.narrow{background:var(--crit-soft)}
+  .gcol.narrow .gname{color:var(--crit)}
+
+  .bars{display:flex; flex-direction:column; gap:14px; background:var(--surface);
+    border:1px solid var(--line); border-radius:3px; padding:22px 24px}
+  .barcap{font-size:.83rem; color:var(--muted); border-top:1px solid var(--line);
+    padding-top:13px; margin-top:4px; line-height:1.5}
+
+  .callout{border-left:2px solid var(--accent); background:var(--surface); padding:18px 22px;
+    display:flex; flex-direction:column; gap:8px; border-radius:0 3px 3px 0;
+    border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .callout.warn{border-left-color:var(--warn)}
+  .callout.crit{border-left-color:var(--crit)}
+  .callout.good{border-left-color:var(--good)}
+  .callout p{font-size:.95rem; color:var(--ink-2)}
+
+  .math{display:flex; flex-direction:column; gap:2px; background:var(--line);
+    border:1px solid var(--line); border-radius:3px; overflow:hidden}
+  .mrow{background:var(--surface); padding:16px 20px; display:grid;
+    grid-template-columns:26px 1fr auto; gap:16px; align-items:baseline}
+  .mrow .mi{font-family:var(--mono); font-size:.68rem; color:var(--muted)}
+  .mrow .mt{font-size:.94rem; color:var(--ink-2)}
+  .mrow .mt b{color:var(--ink); font-weight:650}
+  .mrow .mv{font-family:var(--mono); font-size:1.04rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .mrow.res{background:var(--crit-soft)} .mrow.res .mv{color:var(--crit); font-weight:650}
+  .mrow.ok{background:var(--good-soft)} .mrow.ok .mv{color:var(--good); font-weight:650}
+
+  .hcaps{display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:var(--line);
+    border:1px solid var(--line); border-radius:3px; overflow:hidden}
+  .hcap{background:var(--surface); padding:15px 18px; display:flex; gap:13px; align-items:flex-start}
+  .hnum{font-family:var(--mono); font-size:.7rem; color:var(--muted); padding-top:3px; min-width:16px}
+  .hcap div p:first-child{font-weight:600; font-size:.92rem}
+  .hcap div p:last-child{font-size:.85rem; color:var(--muted); line-height:1.45}
+
+  ul.clean{margin:0; padding-left:19px; display:flex; flex-direction:column; gap:8px;
+    color:var(--ink-2); font-size:.95rem}
+  ul.clean strong{color:var(--ink)}
+
+  footer{margin-top:70px; padding-top:24px; border-top:1px solid var(--line);
+    color:var(--muted); font-size:.84rem; display:flex; flex-direction:column; gap:8px}
+
+  @media (max-width:820px){
+    .chain,.hcaps,.grad{grid-template-columns:1fr}
+    .mrow{grid-template-columns:22px 1fr; row-gap:6px}
+    .mrow .mv{grid-column:2}
+    .wrap{padding:0 18px 72px} .head-in{padding:34px 18px 32px}
+  }
+</style>
+
+<header>
+  <div class="head-in">
+    <div class="kicker">
+      <span class="eyebrow">Campaign Analysis</span>
+      <span class="eyebrow">Three launches · July–August 2026</span>
+      <span class="eyebrow">Figures indexed</span>
+    </div>
+    <h1>Authority is a funnel topic.<br>It is not a summit topic.</h1>
+    <p class="lede">Three live launches ran within four weeks of each other off the same lists. Read together, they describe a clean gradient — and authority sits at the end of it that <b>summits are structurally unable to monetise.</b> This is a recommendation against the summit, and for something that makes more money with less risk.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="notice">
+    <span>Note</span>
+    <p>All revenue in this document is expressed as a multiple of one campaign's result rather than in currency. Every ratio, gap and conclusion is unchanged; only the absolute figures are withheld.</p>
+  </div>
+
+  <div class="answer" style="margin-top:20px">
+    <span class="atag">The recommendation</span>
+    <span class="acall">Don't run the authorship summit. Run authority as a high-ticket funnel, two to three times a year.</span>
+    <p>This isn't "not yet" and it isn't a request for another test. Across three campaigns the relationship between reach and intent is consistent and inverse, and authority sits at the extreme narrow-and-deep end of it. <strong>A summit is an instrument for converting breadth</strong> — tens of thousands of cold registrations at low individual intent. Authority produced the smallest cold audience of the three and the highest commitment rate of the three. Spending summit-scale budget on it means paying to force a shape this audience has now twice declined to take.</p>
+    <p>The same topic, run as a free webinar into a defined high-ticket program, models at roughly <strong>the same revenue as the best-performing webinar of the three</strong> — at a fraction of a summit's cost, and repeatable within the year.</p>
+  </div>
+
+  <!-- ============ THE GRADIENT ============ -->
+  <section>
+    <div class="sechead">
+      <span class="eyebrow">The structural finding</span>
+      <h2>Reach and intent move in opposite directions — every time</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="col">This is the spine of the argument, and it needs no assumptions. Order the three campaigns by cold audience acquired, and commitment rate falls monotonically as reach rises.</p>
+
+    <div class="grad">
+      <div class="gcol narrow">
+        <span class="gname">Authority<span>Narrow and deep</span></span>
+        <div class="gmet">
+          <span class="gk">Cold leads</span>
+          <span class="gv num">1,489</span>
+          <span class="gtrack"><i style="width:15.4%;background:var(--crit)"></i></span>
+        </div>
+        <div class="gmet">
+          <span class="gk">RSVP rate</span>
+          <span class="gv num">6.67%</span>
+          <span class="gtrack"><i style="width:100%;background:var(--crit)"></i></span>
+        </div>
+      </div>
+      <div class="gcol">
+        <span class="gname">Entrepreneurship<span>Middle of the gradient</span></span>
+        <div class="gmet">
+          <span class="gk">Cold leads</span>
+          <span class="gv num">4,354</span>
+          <span class="gtrack"><i style="width:45%;background:var(--surface-3)"></i></span>
+        </div>
+        <div class="gmet">
+          <span class="gk">RSVP rate</span>
+          <span class="gv num">4.44%</span>
+          <span class="gtrack"><i style="width:66.5%;background:var(--surface-3)"></i></span>
+        </div>
+      </div>
+      <div class="gcol">
+        <span class="gname">Wealth Code<span>Broad and shallow</span></span>
+        <div class="gmet">
+          <span class="gk">Cold leads</span>
+          <span class="gv num">9,670</span>
+          <span class="gtrack"><i style="width:100%;background:var(--surface-3)"></i></span>
+        </div>
+        <div class="gmet">
+          <span class="gk">RSVP rate</span>
+          <span class="gv num">3.26%</span>
+          <span class="gtrack"><i style="width:48.9%;background:var(--surface-3)"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout crit">
+      <h3>Why this settles the summit question</h3>
+      <p>A summit's economics are breadth × a low conversion rate. It needs the Wealth Code shape: very large cold reach, and it can afford weak individual intent because volume carries it. <strong>Authority is the mirror image</strong> — a sixth of that cold reach, twice the commitment. Run as a summit, the thing it is good at earns nothing, and the thing it is bad at is the only thing that pays.</p>
+      <p>Run as a high-ticket funnel, the same numbers invert into a strength: a small, motivated, willing-to-pay audience is precisely what a premium program needs.</p>
+    </div>
+  </section>
+
+  <!-- ============ THE MATH ============ -->
+  <section>
+    <div class="sechead">
+      <span class="eyebrow">The arithmetic</span>
+      <h2>What a summit would have to clear</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="col">The entrepreneurship webinar's backend is the benchmark — call its total revenue <strong>1.00×</strong> and its revenue per lead <strong>R</strong>. Wealth Code's backend earned 1.40× on 1.8× the leads, so its per-lead rate was lower; using the stronger of the two keeps this generous to the summit case.</p>
+
+    <div class="math">
+      <div class="mrow"><span class="mi">A</span><span class="mt">Authority leads, as actually delivered</span><span class="mv">5,789</span></div>
+      <div class="mrow"><span class="mt" style="grid-column:2">Rebuilt at the benchmark page conversion, on its own traffic <span style="color:var(--muted)">(13,233 × 64.84%)</span></span><span class="mv">8,580</span></div>
+      <div class="mrow ok"><span class="mi">B</span><span class="mt"><b>What that rebuild earns with a real high-ticket backend</b> — essentially the benchmark's own lead count, so its own revenue</span><span class="mv">≈ 1.00×</span></div>
+      <div class="mrow"><span class="mi">C</span><span class="mt">Leads needed for a summit earning <b>2×</b> the benchmark</span><span class="mv">18,600</span></div>
+      <div class="mrow"><span class="mi">D</span><span class="mt">Leads needed for a summit earning <b>4×</b> the benchmark</span><span class="mv">37,100</span></div>
+      <div class="mrow res"><span class="mi">E</span><span class="mt"><b>The gap</b> — multiple of the best rebuild (8,580) required</span><span class="mv">2.2× / 4.3×</span></div>
+    </div>
+
+    <div class="callout crit">
+      <h3>And the real gap is bigger than the lead gap</h3>
+      <p>Only <strong>26% of authority sign-ups were non-members</strong>, against 51% and 62% for the other two. To reach 18,600 leads at that mix, the member base would have to supply roughly 13,800 of them — from a finite list that all three campaigns drew on inside four weeks. <strong>A 2.2× lead gap is a 4–6× cold-audience gap</strong>, and cold audience is the only thing a summit is for.</p>
+    </div>
+  </section>
+
+  <!-- ============ FUNNEL ============ -->
+  <section>
+    <div class="sechead">
+      <span class="eyebrow">What actually happened</span>
+      <h2>Where each step held or gave way</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="col">Measured against the entrepreneurship webinar — the fairest comparison, since both target founders and both ran off the same lists.</p>
+
+    <div class="chain">
+      <div class="link">
+        <span class="step">1 · Sessions to page</span>
+        <span class="delta flat num">+0.17%</span>
+        <span class="metric">13,233 vs 13,211</span>
+        <p class="why"><strong>Held.</strong> The topic pulled the click — off roughly half the email volume, and with no paid media at all.</p>
+      </div>
+      <div class="link">
+        <span class="step">2 · Page → registration</span>
+        <span class="delta down num">−32.5%</span>
+        <span class="metric">43.75% vs 64.84%</span>
+        <p class="why"><strong>Gave way.</strong> The page had to sell seven hours, a 4am start, and a paid ticket for non-members.</p>
+      </div>
+      <div class="link">
+        <span class="step">3 · Registration → RSVP</span>
+        <span class="delta flat num">+1.6%</span>
+        <span class="metric">386 vs 380</span>
+        <p class="why"><strong>Held, and then some.</strong> More RSVPs in absolute terms off a third fewer leads.</p>
+      </div>
+      <div class="link">
+        <span class="step">4 · Backend</span>
+        <span class="delta down num">52</span>
+        <span class="metric">applications</span>
+        <p class="why"><strong>Never built as one.</strong> The benchmark converted roughly 460 paid seats. This sold a ticket and an application form.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3>The honest caveat, stated plainly</h3>
+      <p>The two campaigns are not like-for-like on revenue. Both webinars were free and earned everything on a paid program afterwards; the seminar charged at the door and put an application-gated offer behind it. <strong>Its true backend counterpart is those 52 applications, whose close rate is still open.</strong> That single number is the one thing that could still move this analysis — see the last section.</p>
+    </div>
+  </section>
+
+  <!-- ============ TABLE ============ -->
+  <section>
+    <div class="sechead">
+      <span class="eyebrow">Side by side</span>
+      <h2>All three campaigns</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th class="col-auth">Authority<span class="cell-note">7-hr paid seminar</span></th>
+            <th>Entrepreneurship<span class="cell-note">90-min free webinar</span></th>
+            <th>Wealth Code<span class="cell-note">90-min free webinar</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="band"><td colspan="4">Structure</td></tr>
+          <tr><td class="lab">Entry price</td><td class="col-auth">Paid for non-members</td><td>Free</td><td>Free</td></tr>
+          <tr><td class="lab">Live time (New York)</td><td class="col-auth">4:00am</td><td>12:00pm</td><td>12:00pm</td></tr>
+          <tr><td class="lab">Backend offer</td><td class="col-auth">Application-gated</td><td>Fixed-price program</td><td>Fixed-price program</td></tr>
+
+          <tr class="band"><td colspan="4">Registration funnel</td></tr>
+          <tr><td class="lab">Sessions</td><td class="col-auth num">13,233</td><td class="num">13,211</td><td class="num">22,048</td></tr>
+          <tr class="hilite"><td class="lab"><strong>Landing page CR</strong></td><td class="col-auth num"><strong>43.75%</strong></td><td class="num">64.84%</td><td class="num">70.62%</td></tr>
+          <tr><td class="lab">Leads</td><td class="col-auth num">5,789</td><td class="num">8,566</td><td class="num">15,571</td></tr>
+          <tr class="hilite"><td class="lab"><strong>— non-members (cold)</strong></td><td class="col-auth num"><strong>1,489</strong></td><td class="num">4,354</td><td class="num">9,670</td></tr>
+          <tr><td class="lab">Cold share of sign-ups</td><td class="col-auth num">26%</td><td class="num">51%</td><td class="num">62%</td></tr>
+          <tr><td class="lab">Paid-ad leads</td><td class="col-auth num">0</td><td class="num">1,209</td><td class="num">4,069</td></tr>
+
+          <tr class="band"><td colspan="4">Intent</td></tr>
+          <tr><td class="lab">RSVPs</td><td class="col-auth num">386</td><td class="num">380</td><td class="num">507</td></tr>
+          <tr class="hilite"><td class="lab"><strong>RSVP rate on leads</strong></td><td class="col-auth num"><strong>6.67%</strong></td><td class="num">4.44%</td><td class="num">3.26%</td></tr>
+
+          <tr class="band"><td colspan="4">Backend — indexed to the entrepreneurship webinar</td></tr>
+          <tr class="total"><td class="lab">Backend revenue</td><td class="col-auth num">pending<span class="cell-note">52 applications</span></td><td class="num">1.00×</td><td class="num">1.40×</td></tr>
+          <tr><td class="lab">Backend seats (approx.)</td><td class="col-auth num dash">—</td><td class="num">≈462</td><td class="num">≈648</td></tr>
+          <tr><td class="lab">Backend revenue per lead</td><td class="col-auth num dash">—</td><td class="num">R</td><td class="num">0.77 R</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ EMAIL ============ -->
+  <section>
+    <div class="sechead">
+      <span class="eyebrow">Email performance</span>
+      <h2>The sequence only worked once — at the last call</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="col">Email delivered 48% of the seminar's leads, against 61% and 56% for the two webinars. Broken out by send, the shape of the problem is unmistakable.</p>
+
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Send</th>
+            <th class="col-auth">Authority<span class="cell-note">4 sends · 11 days</span></th>
+            <th>Entrepreneurship<span class="cell-note">3 sends · 4 days</span></th>
+            <th>Wealth Code<span class="cell-note">4 sends · 6 days</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="band"><td colspan="4">Leads by send</td></tr>
+          <tr><td class="lab">Announcement</td><td class="col-auth num">603</td><td class="num">1,796</td><td class="num">2,017</td></tr>
+          <tr><td class="lab">Newsletter</td><td class="col-auth num">256</td><td class="num dash">—</td><td class="num dash">—</td></tr>
+          <tr><td class="lab">Agenda</td><td class="col-auth num">264</td><td class="num dash">—</td><td class="num">1,733</td></tr>
+          <tr><td class="lab">Story email</td><td class="col-auth num dash">—</td><td class="num">735</td><td class="num">1,686</td></tr>
+          <tr class="hilite"><td class="lab"><strong>Last call</strong></td><td class="col-auth num"><strong>1,677</strong></td><td class="num">2,678</td><td class="num">3,172</td></tr>
+          <tr><td class="lab">Retargeting / share</td><td class="col-auth num dash">—</td><td class="num">8</td><td class="num">194</td></tr>
+          <tr class="total"><td class="lab">Email total</td><td class="col-auth num">2,800</td><td class="num">5,213</td><td class="num">8,705</td></tr>
+          <tr class="hilite"><td class="lab"><strong>Last call as % of email leads</strong></td><td class="col-auth num"><strong>60%</strong></td><td class="num">51%</td><td class="num">36%</td></tr>
+
+          <tr class="band"><td colspan="4">Announcement — largest cold list</td></tr>
+          <tr><td class="lab">Open rate</td><td class="col-auth num">34.48%</td><td class="num">33.79%</td><td class="num">33.55%</td></tr>
+          <tr><td class="lab">Click rate</td><td class="col-auth num">0.31%</td><td class="num">0.35%</td><td class="num">0.37%</td></tr>
+
+          <tr class="band"><td colspan="4">Announcement — members list</td></tr>
+          <tr><td class="lab">Open rate</td><td class="col-auth num">32.85%</td><td class="num">35.95%</td><td class="num">35.51%</td></tr>
+          <tr><td class="lab">Click rate</td><td class="col-auth num">0.51%</td><td class="num">0.76%</td><td class="num">0.75%</td></tr>
+
+          <tr class="band"><td colspan="4">Last call — largest cold list</td></tr>
+          <tr><td class="lab">Open rate</td><td class="col-auth num">27.74%</td><td class="num">30.12%</td><td class="num">32.68%</td></tr>
+          <tr class="hilite"><td class="lab"><strong>Click rate</strong></td><td class="col-auth num"><strong>0.16%</strong></td><td class="num">0.41%</td><td class="num">0.50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <h3>Three things to fix, all of them ours</h3>
+      <p><strong>The announcement did a third of the benchmark's job</strong> — 603 leads against 1,796, on the send with the most attention available.</p>
+      <p><strong>The middle of the sequence was dead.</strong> The agenda email produced 264 leads, then eight days passed with nothing before the last call. The benchmark ran its entire sequence in four days.</p>
+      <p><strong>Opens were fine — clicks weren't.</strong> On the largest cold list the announcement out-opened both webinars and still under-clicked them; on members, 0.51% against 0.76% and 0.75%. Interested enough to open, not to commit. That is the signature of an offer problem, not a subject-line problem.</p>
+    </div>
+  </section>
+
+  <!-- ============ HANDICAPS ============ -->
+  <section>
+    <div class="sechead">
+      <span class="eyebrow">Steelmanning the other side</span>
+      <h2>Eight handicaps the other two didn't carry</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="hcaps">
+      <div class="hcap"><span class="hnum">01</span><div><p>A price on the page</p><p>Non-members saw a paid note before registering. Non-member sign-ups fell 88% against baseline; members, for whom it was free, fell 55%.</p></div></div>
+      <div class="hcap"><span class="hnum">02</span><div><p>4am New York</p><p>A 9am London start. The largest market was asleep. Both webinars ran midday New York.</p></div></div>
+      <div class="hcap"><span class="hnum">03</span><div><p>Seven hours, not ninety minutes</p><p>A full Saturday asked of a cold audience before any value had been demonstrated.</p></div></div>
+      <div class="hcap"><span class="hnum">04</span><div><p>No paid media</p><p>Zero ad-sourced leads, against 1,209 and 4,069 for the other two.</p></div></div>
+      <div class="hcap"><span class="hnum">05</span><div><p>Half the email volume</p><p>And it still landed the same session count as the benchmark.</p></div></div>
+      <div class="hcap"><span class="hnum">06</span><div><p>A dead week mid-sequence</p><p>Four sends across 11 days, with an eight-day gap before the last call.</p></div></div>
+      <div class="hcap"><span class="hnum">07</span><div><p>English only</p><p>No Spanish or German sends, forgoing a large addressable pool.</p></div></div>
+      <div class="hcap"><span class="hnum">08</span><div><p>Ran during a flagship live event</p><p>Splitting internal attention and the promotional calendar.</p></div></div>
+    </div>
+    <div class="callout warn">
+      <h3>Taken at their strongest, they still don't rescue the summit</h3>
+      <p>These handicaps comfortably explain the 32% page-conversion gap, and they are the reason the topic deserves another run. <strong>What they do not explain is the 4–6× cold-audience gap</strong>, because the intent gradient runs the other way: the seminar out-committed both webinars on the audience it did reach. Fixing price, timing and media buys reach — it does not change a topic's position on that gradient. The upside case is a bigger funnel, not a summit.</p>
+    </div>
+  </section>
+
+  <!-- ============ DO THIS ============ -->
+  <section>
+    <div class="sechead">
+      <span class="eyebrow">Recommendation</span>
+      <h2>What to build instead</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="col">A free 90-minute masterclass into a defined high-ticket program, run two to three times a year. On the arithmetic above, one properly-built run lands at roughly the benchmark's own backend revenue — from a topic whose audience is more committed than the benchmark's.</p>
+
+    <ul class="clean col">
+      <li><strong>Free front end.</strong> Move the money to the back. The price on the page cost a third of the registrations.</li>
+      <li><strong>A fixed-price program at the back, not an application gate.</strong> All the revenue in both comparison campaigns came from a defined program sold live off the webinar. An application form is a much slower instrument and can't be benchmarked against them.</li>
+      <li><strong>Midday New York.</strong> Non-negotiable — this alone reopens the largest market.</li>
+      <li><strong>Paid media from day one</strong>, budgeted toward the Wealth Code contribution. This is the single biggest lever on cold audience.</li>
+      <li><strong>Six to eight sends inside seven days</strong>, no dead week, plus Spanish and German.</li>
+      <li><strong>A stronger announcement email.</strong> 603 leads is beatable — the benchmark's did 1,796 to the same lists.</li>
+      <li><strong>Price it for the audience it actually has.</strong> The highest commitment rate of the three campaigns is an argument for premium, not for volume.</li>
+    </ul>
+
+    <div class="callout good">
+      <h3>The version of this that is good news</h3>
+      <p>The topic pulled the same traffic as an established business-growth name off half the email volume and no advertising, and produced the most committed audience of the three campaigns. <strong>That is a real asset — it is just a premium-program asset, not a mass-event asset.</strong> Run correctly it is a repeatable business several times a year, at a fraction of a summit's cost, risk and calendar footprint.</p>
+    </div>
+  </section>
+
+  <!-- ============ WHAT WOULD CHANGE THIS ============ -->
+  <section>
+    <div class="sechead">
+      <span class="eyebrow">Intellectual honesty</span>
+      <h2>What would change this recommendation</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="col">One thing, and it is narrow. Not "more marketing" — the handicaps above are already conceded, and fixing them buys reach, not a different position on the intent gradient.</p>
+    <ul class="clean col">
+      <li><strong>The 52 applications close unusually well at an unusually high price.</strong> If that small group converts at a rate and value that materially exceeds the benchmark's per-lead economics, it confirms the premium thesis — and argues <em>more</em> strongly against a summit, not less, because the value would demonstrably sit in depth rather than breadth. This number should be obtained before any decision is presented.</li>
+      <li><strong>A properly-built free run produces cold audience at benchmark levels.</strong> If a free, midday, ad-supported webinar delivers cold sign-ups in line with the entrepreneurship campaign rather than a quarter of it, the gradient reading was an artefact of the paywall and the summit question is genuinely reopened. On current evidence this is the less likely outcome, but it is testable and cheap.</li>
+    </ul>
+    <div class="callout">
+      <p>Absent both, the recommendation stands as written: <strong>build the funnel, not the summit.</strong></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Based on three campaign lead-breakdown reports and the corresponding email performance records, July–August 2026. Backend seat counts and lead-requirement figures are estimates derived from stated program prices and are labelled as such throughout.</p>
+    <p>Revenue is indexed rather than absolute. Internal document — not for distribution.</p>
+  </footer>
+</div>
